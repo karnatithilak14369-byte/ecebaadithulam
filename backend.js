@@ -2,10 +2,10 @@
 // STEP 1: replace the values below with your own Firebase web app config
 // (Firebase console > Project settings > Your apps > Web app > Config).
 const firebaseConfig = {
-  apiKey: 'PASTE_API_KEY',
-  authDomain: 'PASTE_PROJECT_ID.firebaseapp.com',
-  projectId: 'PASTE_PROJECT_ID',
-  appId: 'PASTE_APP_ID'
+  apiKey: "AIzaSyCDro5QbYwleDXm7C_J3UBF5ouNLUiTifw",
+  authDomain: "ecebaadhithulam.firebaseapp.com",
+  projectId: "ecebaadhithulam",
+  appId: "1:474454764249:web:09552493db1896e82e6cc8"
 };
 
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
