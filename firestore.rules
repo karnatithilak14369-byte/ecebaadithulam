@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function gmailUser() {
+      return request.auth != null && request.auth.token.email.matches('.*@gmail[.]com');
+    }
+
+    match /items/{id} {
+      allow read: if gmailUser();
+      allow create: if gmailUser()
+        && request.resource.data.owner == request.auth.uid
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 60
+        && request.resource.data.mode in ['buy', 'rent', 'both']
+        && request.resource.data.orig is number && request.resource.data.orig > 0
+        && request.resource.data.photos is list
+        && request.resource.data.photos.size() >= 2 && request.resource.data.photos.size() <= 4
+        && request.resource.data.wa is string
+        && request.resource.data.wa.size() >= 10 && request.resource.data.wa.size() <= 15;
+      allow update: if gmailUser()
+        && resource.data.owner == request.auth.uid
+        && request.resource.data.owner == resource.data.owner;
+      allow delete: if gmailUser() && resource.data.owner == request.auth.uid;
+    }
+
+    match /reviews/{id} {
+      allow read: if gmailUser();
+      allow create: if gmailUser()
+        && request.resource.data.by == request.auth.uid
+        && request.resource.data.stars is number
+        && request.resource.data.stars >= 1 && request.resource.data.stars <= 5
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 300
+        && request.resource.data.role in ['Renter', 'Buyer', 'Owner'];
+      allow delete: if gmailUser()
+        && (resource.data.by == request.auth.uid
+            || get(/databases/$(database)/documents/items/$(resource.data.itemId)).data.owner == request.auth.uid);
+    }
+  }
+}
